@@ -1,0 +1,141 @@
+/* Additive styles for the Article Page Builder's layout options
+   (Full Width, Minimal, Photo Essay, Video Article). Kept in a separate
+   file so the original style.css stays untouched. */
+
+.cat-two-container.no-sidebar {
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
+}
+.cat-two-container.no-sidebar .cat-two-sidebar {
+    display: none;
+}
+
+.detail-video-hero {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    background-size: cover;
+    background-position: center;
+    background-color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.detail-video-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+}
+.detail-video-play {
+    position: relative;
+    z-index: 1;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: #111;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 768px) {
+    .detail-video-hero {
+        height: 260px;
+    }
+}
+
+/* ── Fills for classes referenced in components but missing from style.css ── */
+
+/* Mobile menu overlay panel */
+.mobile-menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: #fff;
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+}
+.mobile-menu-overlay.active {
+    transform: translateX(0);
+}
+.mobile-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid #e0e0e0;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+}
+.mobile-menu-close {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #111;
+}
+.mobile-menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.dropdown-arrow {
+    font-size: 10px;
+    color: #999;
+}
+
+/* Footer bottom-bar links (Bottom Bar tab in Footer Builder) */
+.ftr-bottombar-links {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.ftr-bottombar-links a {
+    color: inherit;
+    opacity: 0.75;
+    text-decoration: none;
+    font-size: 12px;
+}
+.ftr-bottombar-links a:hover {
+    opacity: 1;
+}
+
+/* Homepage hero-style carousel dots */
+.hpp-dots {
+    display: flex;
+    gap: 6px;
+}
+.hpp-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Header mobile-menu-toggle icon spacing */
+.menu-icon {
+    margin-left: 6px;
+}
+
+/* Hero-style variant hooks used by Section1.js (base .section-1-* classes
+   already carry the real styling; these are safe no-op hooks for any
+   future per-style tweaks). */
+.section-1-bigstory,
+.section-1-carousel,
+.section-1-gridhero,
+.section-1-splithero,
+.section-1-videohero {
+    max-width: 1400px;
+    margin: 0 auto;
+}
